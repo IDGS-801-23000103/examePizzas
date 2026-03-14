@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papa's Pizzeria HD - Management</title>
+
+    <link rel="stylesheet" href="{{url_for('static',filename='css/estilos.css')}}">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Nunito', sans-serif; }
+        .papas, .pizzeria, .hd, .navbar a { font-family: 'Arial Black', Impact, sans-serif; }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <h1 class="papas">Papa's</h1>
+            <h1 class="pizzeria">PIZZERIA</h1>
+            <span class="hd">HD</span>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <a href="/" class="nav-btn active">Nuevo Pedido</a>
+        <a href="/ventas" class="nav-btn">Ventas</a>
+        <a href="/consultas" class="nav-btn">Consultas</a>
+    </nav>
+
+    <div class="main-layout">
+
+        <aside class="side left-side">
+            <div class="character-card">
+                <div class="card-header">
+                    <h3>TU TURNO</h3>
+                </div>
+                <div class="card-body">
+                    <img src="{{url_for('static',filename='img/empleado.png')}}" alt="Empleado">
+                </div>
+            </div>
+        </aside>
+
+        <main class="container">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for msg in messages %}
+                            <p class="flash-success">{{msg}}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <div class="content-wrapper">
+                {% block content %}
+                    {% endblock %}
+            </div>
+        </main>
+
+        <aside class="side right-side">
+            <div class="character-card">
+                <div class="card-header">
+                    <h3>JEFE</h3>
+                </div>
+                <div class="card-body">
+                    <img src="{{url_for('static',filename='img/papalouie.png')}}" alt="Papa Louie">
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer class="main-footer">
+        &copy; 2026 Flipline Studios - Fan Project
+    </footer>
+
+</body>
+</html>

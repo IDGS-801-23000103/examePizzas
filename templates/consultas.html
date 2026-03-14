@@ -1,0 +1,98 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2 class="title-comic">Consulta de Ventas</h2>
+
+<form method="GET">
+
+<div class="input-row">
+
+<div class="field">
+<label>Día de la semana</label>
+
+<select name="dia_semana">
+
+<option value="">Seleccionar</option>
+<option value="Monday">Lunes</option>
+<option value="Tuesday">Martes</option>
+<option value="Wednesday">Miércoles</option>
+<option value="Thursday">Jueves</option>
+<option value="Friday">Viernes</option>
+<option value="Saturday">Sábado</option>
+<option value="Sunday">Domingo</option>
+
+</select>
+
+</div>
+
+<div class="field">
+<label>Mes</label>
+<select name="mes">
+<option value="">Seleccionar</option>
+<option value="1">Enero</option>
+<option value="2">Febrero</option>
+<option value="3">Marzo</option>
+<option value="4">Abril</option>
+<option value="5">Mayo</option>
+<option value="6">Junio</option>
+<option value="7">Julio</option>
+<option value="8">Agosto</option>
+<option value="9">Septiembre</option>
+<option value="10">Octubre</option>
+<option value="11">Noviembre</option>
+<option value="12">Diciembre</option>
+</select>
+</div>
+
+<div class="field">
+<label>Año</label>
+<input type="number" name="anio" placeholder="2026">
+</div>
+
+<button name="todo_anio" value="1" class="btn-papas btn-green">
+Ventas del Año
+</button>
+
+</div>
+
+<button class="btn-papas btn-green">
+Consultar Ventas
+</button>
+
+</form>
+
+<hr>
+
+<table class="papas-table">
+
+<tr>
+<th>Cliente</th>
+<th>Fecha</th>
+<th>Total</th>
+<th>Detalle</th>
+</tr>
+
+{% for p in pedidos %}
+
+<tr>
+
+<td>{{p.nombre_cliente}}</td>
+
+<td>{{ p.fecha.strftime('%d/%m/%Y') if p.fecha else '' }}</td>
+
+<td>${{p.total}}</td>
+
+<td>
+<a href="/detalle/{{p.id}}" class="btn-action btn-edit">
+Ver
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

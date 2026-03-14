@@ -1,0 +1,255 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="pedido-header">
+    <h2 class="title-comic">🍕 Nuevo Pedido</h2>
+</div>
+
+<form method="POST" class="papas-form">
+
+<section class="form-group">
+<h3 class="subtitle-comic">Datos del Cliente</h3>
+
+<div class="input-row">
+
+<div class="field">
+<label>Nombre</label>
+<input type="text" name="nombre"
+placeholder="Nombre del cliente..."
+value="{{ nombre }}"
+required>
+</div>
+
+<div class="field">
+<label>Dirección</label>
+<input type="text" name="direccion"
+placeholder="Calle y número..."
+value="{{ direccion }}">
+</div>
+
+<div class="field">
+<label>Teléfono</label>
+<input type="text" name="telefono"
+placeholder="55-1234-5678"
+value="{{ telefono }}">
+</div>
+
+</div>
+</section>
+
+
+<div class="pizza-config">
+
+<fieldset class="papas-box ticket-style">
+<legend>🍕 Tamaño Pizza</legend>
+
+<div class="options-list">
+
+<label class="radio-papas">
+<input type="radio" name="tamano" value="Chica"
+{% if pizza_editar and pizza_editar.tamano == "Chica" %}checked{% endif %}>
+<span class="custom-radio"></span> Chica <span class="price-tag">$40</span>
+</label>
+
+<label class="radio-papas">
+<input type="radio" name="tamano" value="Mediana"
+{% if pizza_editar and pizza_editar.tamano == "Mediana" %}checked{% endif %}>
+<span class="custom-radio"></span> Mediana <span class="price-tag">$80</span>
+</label>
+
+<label class="radio-papas">
+<input type="radio" name="tamano" value="Grande"
+{% if pizza_editar and pizza_editar.tamano == "Grande" %}checked{% endif %}>
+<span class="custom-radio"></span> Grande <span class="price-tag">$120</span>
+</label>
+
+</div>
+</fieldset>
+
+
+<fieldset class="papas-box ticket-style">
+<legend>🧀 Ingredientes</legend>
+
+<div class="options-list">
+
+<label class="check-papas">
+<input type="checkbox" name="ingredientes" value="Hawaiana"
+{% if pizza_editar and "Hawaiana" in pizza_editar.ingredientes %}checked{% endif %}>
+<span class="custom-check"></span> Hawaiana <span class="price-tag">+$10</span>
+</label>
+
+<label class="check-papas">
+<input type="checkbox" name="ingredientes" value="Peperoni"
+{% if pizza_editar and "Peperoni" in pizza_editar.ingredientes %}checked{% endif %}>
+<span class="custom-check"></span> Peperoni <span class="price-tag">+$10</span>
+</label>
+
+<label class="check-papas">
+<input type="checkbox" name="ingredientes" value="Champiñones"
+{% if pizza_editar and "Champiñones" in pizza_editar.ingredientes %}checked{% endif %}>
+<span class="custom-check"></span> Champiñones <span class="price-tag">+$10</span>
+</label>
+
+</div>
+</fieldset>
+
+</div>
+
+
+<div class="order-controls">
+
+<div class="quantity-selector">
+<label>Cantidad de Pizzas</label>
+<input type="number"
+name="cantidad_pizzas"
+min="1"
+class="num-input"
+value="{{ pizza_editar.cantidad if pizza_editar else 1 }}">
+</div>
+
+
+<div class="button-group">
+
+<button type="submit" name="accion" value="agregar" class="btn-papas btn-green"> Agregar Pizza 🍕 </button>
+<button type="button"
+class="btn-papas btn-red"
+onclick="confirmarPedido()">
+Terminar Pedido
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+
+<hr class="papas-divider">
+
+
+<div class="carrito-section">
+
+<h3 class="subtitle-comic">🛒 Pizzas agregadas</h3>
+
+<table class="papas-table">
+
+<thead>
+<tr>
+<th>#</th>
+<th>Tamaño</th>
+<th>Ingredientes</th>
+<th>Cantidad</th>
+<th>Subtotal</th>
+<th>Acciones</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for p in carrito %}
+
+<tr>
+
+<td>{{loop.index}}</td>
+
+<td><strong>{{p.tamano}}</strong></td>
+
+<td>{{p.ingredientes}}</td>
+
+<td>{{p.cantidad}}</td>
+
+<td class="text-price">${{p.subtotal}}</td>
+
+<td class="acciones">
+
+<a href="/editar/{{loop.index0}}?nombre={{nombre}}&direccion={{direccion}}&telefono={{telefono}}" 
+class="btn-mini btn-editar">Editar</a>
+
+<a href="/eliminar/{{loop.index0}}" 
+class="btn-mini btn-eliminar"
+onclick="return eliminarPizza(event,this)">
+Eliminar
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</tbody>
+
+</table>
+
+
+<h2 class="total-pedido">
+💰 Total del Pedido: ${{total}}
+</h2>
+
+</div>
+
+<script>
+
+function eliminarPizza(event,element){
+
+event.preventDefault();
+
+let url = element.getAttribute("href");
+
+Swal.fire({
+title: "¿Eliminar pizza?",
+text: "Esta pizza será eliminada del pedido",
+icon: "warning",
+showCancelButton: true,
+confirmButtonColor: "#e53935",
+cancelButtonColor: "#6c757d",
+confirmButtonText: "Sí, eliminar",
+cancelButtonText: "Cancelar"
+}).then((result) => {
+
+if(result.isConfirmed){
+window.location.href = url;
+}
+
+});
+
+return false;
+}
+
+
+function confirmarPedido(){
+
+Swal.fire({
+title: "Finalizar pedido",
+text: "¿Deseas guardar este pedido?",
+icon: "question",
+showCancelButton: true,
+confirmButtonColor: "#43a047",
+cancelButtonColor: "#e53935",
+confirmButtonText: "Sí, finalizar",
+cancelButtonText: "Cancelar"
+}).then((result) => {
+
+if(result.isConfirmed){
+
+let form = document.querySelector(".papas-form")
+
+let input = document.createElement("input")
+input.type = "hidden"
+input.name = "accion"
+input.value = "terminar"
+
+form.appendChild(input)
+
+form.submit()
+
+}
+
+})
+
+}
+
+</script>
+
+{% endblock %}

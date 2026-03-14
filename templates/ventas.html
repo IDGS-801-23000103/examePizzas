@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>Ventas Registradas</h2>
+<table class="papas-table">
+
+<thead>
+<tr>
+<th>Cliente</th>
+<th>Fecha</th>
+<th>Total</th>
+<th>Detalle</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for p in pedidos %}
+
+<tr>
+
+<td>{{p.nombre_cliente}}</td>
+
+<td>{{ p.fecha.strftime('%d/%m/%Y') if p.fecha else '' }}</td>
+
+<td class="text-price">${{p.total}}</td>
+
+<td>
+<a href="/detalle/{{p.id}}" class="btn-action btn-edit">
+Ver
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

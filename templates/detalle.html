@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>Detalle del Pedido</h2>
+
+<p><b>Cliente:</b> {{pedido.nombre_cliente}}</p>
+<p><b>Fecha:</b> {{ pedido.fecha.strftime('%d/%m/%Y') if pedido.fecha else '' }}</p>
+<p><b>Total pagado:</b> ${{pedido.total}}</p>
+
+<table>
+
+<tr>
+<th>Tamaño</th>
+<th>Ingredientes</th>
+<th>Cantidad</th>
+<th>Subtotal</th>
+</tr>
+
+{% for d in detalles %}
+
+<tr>
+
+<td>{{d.tamano}}</td>
+
+<td>{{d.ingredientes}}</td>
+
+<td>{{d.cantidad}}</td>
+
+<td>${{d.subtotal}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
